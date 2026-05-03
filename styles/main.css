@@ -554,15 +554,128 @@ body {
   opacity: 0.8;
 }
 
-/* ===== 响应式 ===== */
+/* ===== 移动端优化 ===== */
 @media (max-width: 768px) {
+  /* 门 */
   #door-frame {
-    width: 220px;
-    height: 330px;
+    width: 200px;
+    height: 300px;
   }
 
-  #wooden-table {
-    width: 280px;
-    height: 210px;
+  /* 卷轴 */
+  #scroll {
+    width: 250px;
+    padding: 15px 20px;
   }
+
+  #scroll::before, #scroll::after {
+    width: 270px;
+    height: 12px;
+  }
+
+  #birthday-name {
+    font-size: 36px;
+  }
+
+  #birthday-message {
+    font-size: 16px;
+  }
+
+  /* 蛋糕桌 */
+  #wooden-table {
+    width: 260px;
+    height: 195px;
+  }
+
+  #cake {
+    width: 100px;
+    height: 80px;
+    top: -60px;
+  }
+
+  #cake::before {
+    width: 100px;
+    height: 50px;
+  }
+
+  #cake::after {
+    width: 65px;
+    height: 30px;
+    bottom: 45px;
+  }
+
+  /* 蜡烛 */
+  .candle {
+    width: 3px;
+    height: 20px;
+  }
+
+  #candle-flames {
+    top: -105px;
+    gap: 12px;
+  }
+
+  .candle::after {
+    width: 8px;
+    height: 12px;
+    top: -12px;
+  }
+
+  /* 灯笼 */
+  .lantern {
+    width: 25px;
+    height: 35px;
+  }
+
+  /* 音乐播放器 */
+  #music-player {
+    left: 10px;
+    bottom: 70px;
+  }
+
+  #music-player iframe {
+    width: 200px !important;
+    height: 60px !important;
+  }
+
+  /* 祝福墙按钮 */
+  #blessing-wall-btn {
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  /* 祝福墙 */
+  #blessing-wall {
+    width: 100%;
+  }
+}
+
+/* 平板适配 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #wooden-table {
+    width: 340px;
+    height: 255px;
+  }
+
+  #scroll {
+    width: 280px;
+  }
+
+  #birthday-name {
+    font-size: 42px;
+  }
+}
+
+/* ===== 性能优化 ===== */
+.sakura-petal,
+.lantern,
+.star {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+#inside-room {
+  will-change: opacity;
 }
